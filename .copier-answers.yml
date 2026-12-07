@@ -1,0 +1,14 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v0.1.63-1-g00d2651
+_src_path: git@github.com:gowebknot/monorepo-template.git
+feature_api_express: false
+feature_api_nest: true
+feature_mobile_expo: false
+feature_mobile_react_native: true
+feature_web_next: false
+feature_web_vite: true
+features_json: '"[\"web-vite\",\"api-nest\",\"mobile-react-native\"]"'
+include_maestro_tests: true
+include_playwright_tests: true
+project_name: Call Tracker
+

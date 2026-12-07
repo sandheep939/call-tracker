@@ -1,0 +1,82 @@
+{
+  "$comment": "Path-detectable skill triggers enforced by scripts/skill-gate.mjs (a PreToolUse hook). 'always' skills are required for every non-exempt edit; each rule adds skills when an edited path matches any 'when' glob. Edit this table to tighten or extend coverage. Skills that remain intent-only because a path cannot identify their scope (code-review, release-flow, observability, security-testing-policy, jsx-component-extraction) stay governed by AGENTS.md. The apps/playwright and apps/maestro rules gate the two end-to-end test-writer skills to the directories that hold those suites; outside those paths they stay intent-only, and both rules survive template sync (scripts/skill-triggers.mjs) because their require lists exclude frontend-standards, backend-standards, and domain-driven-app-structure. Opt out with SKILL_GATE_DISABLE=1.",
+  "always": ["test-first-workflow"],
+  "rules": [
+    {
+      "when": ["**/*.test.*", "**/*.spec.*", "**/test/**", "**/tests/**"],
+      "require": ["testing-policy"]
+    },
+    {
+      "when": ["packages/entities/**", "**/*.dto.*", "**/*.schema.*"],
+      "require": ["contract-validation"]
+    },
+    {
+      "when": ["packages/api-client/**"],
+      "require": ["end-to-end-api-flow"]
+    },
+    {
+      "when": ["packages/query-client/**"],
+      "require": ["end-to-end-api-flow"]
+    },
+    {
+      "when": ["**/*.tsx", "**/*.jsx"],
+      "require": ["react-19"]
+    },
+    {
+      "when": ["apps/playwright/**"],
+      "require": ["e2e-regression-test-writer"]
+    },
+    {
+      "when": ["apps/maestro/**"],
+      "require": ["maestro-mobile-e2e-test-writer"]
+    },
+    {
+      "when": ["apps/dashboard/**"],
+      "require": ["frontend-standards", "domain-driven-app-structure"]
+    },
+    {
+      "when": ["apps/api/**"],
+      "require": [
+        "backend-standards",
+        "contract-validation",
+        "domain-driven-app-structure"
+      ]
+    },
+    {
+      "when": ["apps/mobile/**"],
+      "require": ["frontend-standards", "domain-driven-app-structure"]
+    },
+    {
+      "when": ["apps/mobile/android/**", "apps/mobile/src/**/native/**"],
+      "require": ["android-native-module"]
+    },
+    {
+      "when": ["**/AndroidManifest.xml"],
+      "require": ["play-policy-compliance"]
+    },
+    {
+      "when": ["packages/db/**"],
+      "require": ["db-migrations", "multi-tenant-isolation"]
+    },
+    {
+      "when": [
+        "**/Dockerfile*",
+        ".github/**",
+        "compose.yaml",
+        "**/compose*.yaml"
+      ],
+      "require": ["deployment-ci-cd"]
+    },
+    {
+      "when": ["**/package.json", "pnpm-workspace.yaml"],
+      "require": ["dependency-upgrades"]
+    }
+  ],
+  "exempt": [
+    "docs/checklists/**",
+    ".claude/**",
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/.turbo/**"
+  ]
+}

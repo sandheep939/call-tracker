@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 3,
+  "features": ["web-vite", "api-nest", "mobile-react-native"],
+  "apps": [
+    {
+      "feature": "web-vite",
+      "generator": "vite",
+      "name": "dashboard",
+      "path": "apps/dashboard",
+      "referenceProfile": "vite/react-ts",
+      "selection": {
+        "framework": "React",
+        "linter": "ESLint",
+        "variant": "TypeScript"
+      },
+      "ports": {
+        "dev": 5173,
+        "reference": 5173
+      }
+    },
+    {
+      "feature": "api-nest",
+      "generator": "nestjs",
+      "name": "api",
+      "path": "apps/api",
+      "referenceProfile": "nestjs/default",
+      "ports": {
+        "dev": 3000,
+        "reference": 3001
+      }
+    },
+    {
+      "feature": "mobile-react-native",
+      "generator": "react-native",
+      "name": "mobile",
+      "path": "apps/mobile",
+      "referenceProfile": "react-native/default",
+      "ports": {
+        "dev": 8082,
+        "reference": 8082
+      }
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "skills": {
+    "android-native-module": {
+      "hash": "9d0c6ce93e244ea8ff3ec4b5c98221c7d3c4e9e8ffc5f110c5d54e9288134561"
+    },
+    "authentication-rbac": {
+      "hash": "ff2ae01cc60d11bea93ff23497616eb116483c4ae0bb238a9da47a21545f41e8"
+    },
+    "backend-standards": {
+      "hash": "61cac9338737375f581ab028755bb1f4bd3a753bb1a1e3003b2c82bf6c236c86"
+    },
+    "checklist-tracking": {
+      "hash": "4ab9f6f9e8763411b7c591a62f9d025a8a88aea54f9ec8049d2a6165b18974a1"
+    },
+    "code-quality": {
+      "hash": "e3ad1ae6088e065728356becb1404b6b170968ce5263b9e75f932570aed6ef1b"
+    },
+    "code-review": {
+      "hash": "abe17431dce3bc1ccc106f75154c31b8beee782cf91ca6132f516152d5b96019"
+    },
+    "contract-validation": {
+      "hash": "e6ed7ae26226703183139317ead2bb41de905b2974ffd804be825b8b9b6861f1"
+    },
+    "create-minimal-package": {
+      "hash": "3e57de657b6dd56ee0c396b920bf55ad8444661b5fe1dfcefeb4693e3a636bb2"
+    },
+    "create-portable-skill": {
+      "hash": "1429d2017cd79768c991eac8ef9eb870c9450680bc1d9416803dd369111d8afb"
+    },
+    "db-migrations": {
+      "hash": "ba5eaee9fcdc4b4aadd389300cf3a8d04162cf19193d1fc8dd8f758c20c5280c"
+    },
+    "dependency-upgrades": {
+      "hash": "033c9469794821aa6904ff314faafff03b1dea76b3f808f3e123353bda92669f"
+    },
+    "deployment-ci-cd": {
+      "hash": "a533f1608fdd42c1cd46a914e02c8c903e8bdc7322b2761c42e88df804b814cc"
+    },
+    "domain-driven-app-structure": {
+      "hash": "4b3e9f57cb5f2ef087575503a0118c50ea824bcba1632c6f3ab6b434fa53f7c6"
+    },
+    "e2e-regression-test-writer": {
+      "hash": "7a907602473c1f8bae236c1c5b702ae33dbed676c8c8183b415edc6ddc7f0b83"
+    },
+    "end-to-end-api-flow": {
+      "hash": "5273dc18bfe14be235e945c0a02bc17a26e9b911599d8974b039b10096edff2a"
+    },
+    "frontend-standards": {
+      "hash": "b12cba0d8f2c370d9e28dac60451a8b93cddae4cf50407d0fc082a526bc701fb"
+    },
+    "jsx-component-extraction": {
+      "hash": "5b83d30a4124c221f0235b8cc2e8191ef521b2af399db3c1d8839ba282c4b0ab"
+    },
+    "maestro-mobile-e2e-test-writer": {
+      "hash": "8221e437ea80be91c698fe7002aa4ac8aae1a46a4719385c91393185a3e9c2ea"
+    },
+    "multi-tenant-isolation": {
+      "hash": "6621bd60951bba732f0cc8bfd9829e64c3da9d8ace2462a3a93e24a5fb5b9f4c"
+    },
+    "nestjs": {
+      "hash": "2e65188d8445adc7c2cb88f6492fb4211ba6fdf4a311a7d2ccfdd9f8d4013bf2"
+    },
+    "nestjs-auth": {
+      "hash": "a846f4ca540d71c990cab3b10cdc335b874c969bfa0b72527d8e46a472f243a2"
+    },
+    "nestjs-data": {
+      "hash": "0b61ea49dc63c8cab885c8a42507397c4d10f61f57030b7cf53f1de70caa2fe4"
+    },
+    "nestjs-feature": {
+      "hash": "889eb3ab54b3590a24c259789adf135d06dccc4154456e85a622a30a1383927a"
+    },
+    "nestjs-production": {
+      "hash": "bc97123b5bf6bd1029453a4f4fc1a6b15e83a0581b20076c092aa612e0a0a986"
+    },
+    "nestjs-testing": {
+      "hash": "02e32c970c5afc89d679ea847e84221629076e65305c7bc0faf90a29b826dbdf"
+    },
+    "observability": {
+      "hash": "09e6e6363a9c1755fcb0c5b6ef2b0039495aa038ea891e7c6f39dced8414a7e3"
+    },
+    "offline-sync": {
+      "hash": "4cab4cb2e95f15e90847175868f0e31fcc77d0a5162ec9639310a64f30ecd3d8"
+    },
+    "pii-data-handling": {
+      "hash": "60a0522375ff314ee29416fe170379b7e53b3c392dc33fb0f6e8e6624b8a48cf"
+    },
+    "play-policy-compliance": {
+      "hash": "846746b018b163061dc5e8f0ecc76ac37494c67b729c904adf21a39dd3455e0d"
+    },
+    "react-19": {
+      "hash": "14bfa4907308a4520b10a7eef15be82ade70ae77baf1e808598c2f488306b452"
+    },
+    "release-flow": {
+      "hash": "672d52ba7c19584864ae8b7d456c6d8e1994ad78e35b613b9d9b17d63188c492"
+    },
+    "security-testing-policy": {
+      "hash": "ddcb3b8ae5ca933521d91beb64d3dfd81848235d4dc7fec5c173cee10470bc29"
+    },
+    "test-first-workflow": {
+      "hash": "60133fcbe717dc26d0f5a40f92710988a797a6c4a03653f13f3994a49557e30a"
+    },
+    "testing-policy": {
+      "hash": "feb253b37baef75ad083a5adbd1a3b00db82d478043054912a9d0c7c171f56e9"
+    }
+  }
+}
