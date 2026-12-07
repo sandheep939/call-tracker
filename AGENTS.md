@@ -219,11 +219,12 @@ Each skill lives in `skills/<name>/SKILL.md` with exactly two frontmatter keys (
 
 ## Call Tracker Skills
 
-This product reads call history from employee phones for several client companies. In addition to the
+This product reads call history from employee phones (Expo app in `apps/mobile`) for several client
+companies. In addition to the
 template skills, invoke:
 
-- `android-native-module` for Kotlin, codegen specs, manifest permissions, and background work in
-  `apps/mobile`.
+- `android-native-module` for the Expo app's local native modules (`apps/mobile/modules`), `app.json`
+  permissions, development builds, and background work.
 - `play-policy-compliance` for any sensitive Android permission, consent screen, or distribution change.
 - `offline-sync` for device-to-API sync, cursors, retries, and idempotent upload endpoints.
 - `multi-tenant-isolation` for every tenant-owned table, query, endpoint, job, cache, or export.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "features": ["web-vite", "api-nest", "mobile-react-native"],
+  "features": ["web-vite", "api-nest", "mobile-expo"],
   "apps": [
     {
       "feature": "web-vite",
@@ -30,14 +30,14 @@
       }
     },
     {
-      "feature": "mobile-react-native",
-      "generator": "react-native",
+      "feature": "mobile-expo",
+      "generator": "expo",
       "name": "mobile",
       "path": "apps/mobile",
-      "referenceProfile": "react-native/default",
+      "referenceProfile": "expo/default",
       "ports": {
-        "dev": 8082,
-        "reference": 8082
+        "dev": 8081,
+        "reference": 8081
       }
     }
   ]

@@ -31,27 +31,15 @@
       "require": ["maestro-mobile-e2e-test-writer"]
     },
     {
-      "when": ["apps/dashboard/**"],
-      "require": ["frontend-standards", "domain-driven-app-structure"]
-    },
-    {
-      "when": ["apps/api/**"],
-      "require": [
-        "backend-standards",
-        "contract-validation",
-        "domain-driven-app-structure"
-      ]
-    },
-    {
-      "when": ["apps/mobile/**"],
-      "require": ["frontend-standards", "domain-driven-app-structure"]
-    },
-    {
-      "when": ["apps/mobile/android/**", "apps/mobile/src/**/native/**"],
+      "when": [
+        "apps/mobile/modules/**",
+        "apps/mobile/app.json",
+        "apps/mobile/eas.json"
+      ],
       "require": ["android-native-module"]
     },
     {
-      "when": ["**/AndroidManifest.xml"],
+      "when": ["**/AndroidManifest.xml", "apps/mobile/app.json"],
       "require": ["play-policy-compliance"]
     },
     {
@@ -70,6 +58,22 @@
     {
       "when": ["**/package.json", "pnpm-workspace.yaml"],
       "require": ["dependency-upgrades"]
+    },
+    {
+      "when": ["apps/dashboard/**"],
+      "require": ["frontend-standards", "domain-driven-app-structure"]
+    },
+    {
+      "when": ["apps/api/**"],
+      "require": [
+        "backend-standards",
+        "contract-validation",
+        "domain-driven-app-structure"
+      ]
+    },
+    {
+      "when": ["apps/mobile/**"],
+      "require": ["frontend-standards", "domain-driven-app-structure"]
     }
   ],
   "exempt": [

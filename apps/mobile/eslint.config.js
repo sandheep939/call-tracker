@@ -1,16 +1,9 @@
-const { fixupConfigRules } = require('@eslint/compat');
-const reactNativeConfig = require('@react-native/eslint-config/flat');
+const { defineConfig } = require("eslint/config");
+const expoConfig = require("eslint-config-expo/flat");
 
-module.exports = [
+module.exports = defineConfig([
+  expoConfig,
   {
-    ignores: [
-      'android/**',
-      'ios/**',
-      'node_modules/**',
-      'dist/**',
-      '.turbo/**',
-    ],
-  },
-  // Some plugins in the React Native preset still call ESLint 8 context APIs.
-  ...fixupConfigRules(reactNativeConfig),
-];
+    ignores: ["dist/**", "android/**", "ios/**", ".expo/**", "node_modules/**"]
+  }
+]);
