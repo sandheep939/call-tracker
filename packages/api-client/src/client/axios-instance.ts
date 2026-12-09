@@ -1,9 +1,11 @@
 import axios from "axios";
-import type { AxiosInstance, AxiosRequestConfig } from "axios";
+import type { AxiosAdapter, AxiosInstance, AxiosRequestConfig } from "axios";
 
 export interface ServiceOptions {
   baseURL?: string;
   headers?: Record<string, string>;
+  /** Custom transport, e.g. a test stub. Defaults to Axios's own adapter. */
+  adapter?: AxiosAdapter;
 }
 
 export function createApiClient(config: AxiosRequestConfig): AxiosInstance {
@@ -17,6 +19,7 @@ export function getClient(options?: ServiceOptions): AxiosInstance {
 
   return createApiClient({
     baseURL: options.baseURL,
-    headers: options.headers
+    headers: options.headers,
+    adapter: options.adapter
   });
 }

@@ -25,7 +25,8 @@
     "test:unit": "vitest run --config ./vitest.config.ts",
     "test:api:e2e": "vitest run --config ./vitest.e2e.config.ts",
     "dev": "node ../../scripts/run-app.mjs dev",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "seed:demo": "nest build && node dist/scripts/seed-demo.js"
   },
   "dependencies": {
     "@call-tracker/auth": "workspace:^",
@@ -40,7 +41,8 @@
     "@nestjs/swagger": "^11.4.7",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
-    "swagger-ui-express": "^5.0.1"
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",

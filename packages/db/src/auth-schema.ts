@@ -7,7 +7,8 @@ import {
   uniqueIndex
 } from "drizzle-orm/pg-core";
 
-const auth = pgSchema("auth");
+export const authSchema = pgSchema("auth");
+const auth = authSchema;
 
 const createdAt = timestamp("created_at", { withTimezone: true })
   .defaultNow()
@@ -40,6 +41,7 @@ export const session = auth.table(
     updatedAt,
     ipAddress: text("ip_address"),
     userAgent: text("user_agent"),
+    activeOrganizationId: text("active_organization_id"),
     userId: text("user_id")
       .notNull()
       .references(() => user.id, { onDelete: "cascade" })
@@ -54,6 +56,8 @@ export const account = auth.table(
   "account",
   {
     id: text("id").primaryKey(),
+    // Better Auth 1.7 scopes account identity by issuer (e.g. "credential").
+    issuer: text("issuer").notNull(),
     accountId: text("account_id").notNull(),
     providerId: text("provider_id").notNull(),
     userId: text("user_id")
@@ -78,6 +82,10 @@ export const account = auth.table(
       table.providerId,
       table.accountId
     ),
+    uniqueIndex("account_issuer_account_unique").on(
+      table.issuer,
+      table.accountId
+    ),
     index("account_user_id_index").on(table.userId)
   ]
 );
@@ -95,9 +103,70 @@ export const verification = auth.table(
   (table) => [index("verification_identifier_index").on(table.identifier)]
 );
 
+// Better Auth organization plugin: each organization is one client company (tenant).
+export const organization = auth.table(
+  "organization",
+  {
+    id: text("id").primaryKey(),
+    name: text("name").notNull(),
+    slug: text("slug").notNull(),
+    logo: text("logo"),
+    metadata: text("metadata"),
+    createdAt
+  },
+  (table) => [uniqueIndex("organization_slug_unique").on(table.slug)]
+);
+
+export const member = auth.table(
+  "member",
+  {
+    id: text("id").primaryKey(),
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organization.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    role: text("role").default("member").notNull(),
+    createdAt
+  },
+  (table) => [
+    uniqueIndex("member_organization_user_unique").on(
+      table.organizationId,
+      table.userId
+    ),
+    index("member_user_id_index").on(table.userId)
+  ]
+);
+
+export const invitation = auth.table(
+  "invitation",
+  {
+    id: text("id").primaryKey(),
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organization.id, { onDelete: "cascade" }),
+    email: text("email").notNull(),
+    role: text("role"),
+    status: text("status").default("pending").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    inviterId: text("inviter_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    createdAt
+  },
+  (table) => [
+    index("invitation_organization_id_index").on(table.organizationId),
+    index("invitation_email_index").on(table.email)
+  ]
+);
+
 export const authTables = {
   user,
   session,
   account,
-  verification
+  verification,
+  organization,
+  member,
+  invitation
 };

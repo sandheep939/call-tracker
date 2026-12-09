@@ -1,5 +1,6 @@
 import {
   ANDROID_CALL_TYPES,
+  callRecordSchema,
   nativeCallLogEntrySchema,
   nativeSimCardSchema,
   type CallRecord,
@@ -102,4 +103,22 @@ export function nextCursor(
     return newest;
   }
   return newest - 1;
+}
+
+/**
+ * Keeps only records the server contract accepts. One out-of-range value
+ * (for example a 40-digit number) would otherwise make the server reject the
+ * whole batch on every retry and stall sync. Returns a count, never contents.
+ */
+export function partitionUploadable(records: readonly CallRecord[]): {
+  uploadable: CallRecord[];
+  rejectedCount: number;
+} {
+  const uploadable: CallRecord[] = [];
+  for (const record of records) {
+    if (callRecordSchema.safeParse(record).success) {
+      uploadable.push(record);
+    }
+  }
+  return { uploadable, rejectedCount: records.length - uploadable.length };
 }

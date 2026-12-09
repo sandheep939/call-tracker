@@ -38,6 +38,20 @@ unavailable gluestack v5 combination.
 - Invoke `android-native-module`, `play-policy-compliance`, and `pii-data-handling` before changing
   it. Never log phone numbers or contact names.
 
+## Sign-in and call sync
+
+- `lib/auth-client.ts` is the Better Auth Expo client (session in SecureStore, organization plugin).
+  `app/sign-in.tsx` signs the employee in and selects their company; `app/call-log.tsx` redirects
+  there without a session or company. This is navigation only: the API enforces access.
+- `features/call-sync/run-call-sync.ts` is the pure sync loop (unit-tested): it saves the cursor only
+  after the server confirms a batch. `call-sync.service.ts` wires the native reader, device
+  registration, and `callSyncApi` with the session cookie. `call-sync.storage.ts` keeps the
+  installation id, device id, cursor, tracked SIM, and last result in SecureStore, per company.
+- `features/call-sync/background-task.ts` defines the `expo-background-task` task; it is imported from
+  `index.ts` so it exists for headless runs. Android decides when it runs (15 minutes minimum).
+- Calls outside the shared contract are dropped on the device (`partitionUploadable`) so one bad row
+  cannot block sync.
+
 ## Validation
 
 ```sh

@@ -36,30 +36,13 @@ export const ANDROID_CALL_TYPES = {
   7: "answered_externally"
 } as const;
 
-export const callTypeSchema = z.enum([
-  "incoming",
-  "outgoing",
-  "missed",
-  "voicemail",
-  "rejected",
-  "blocked",
-  "answered_externally",
-  "unknown"
-]);
-
-export type CallType = z.infer<typeof callTypeSchema>;
-
-export const callRecordSchema = z.object({
-  deviceCallId: z.string().min(1),
-  phoneNumber: z.string(),
-  contactName: z.string().nullable(),
-  type: callTypeSchema,
-  startedAt: z.iso.datetime(),
-  durationSec: z.number().int().nonnegative(),
-  simSubscriptionId: z.number().int().nullable()
-});
-
-export type CallRecord = z.infer<typeof callRecordSchema>;
+// The server contract is the single source of truth for call records.
+export {
+  callRecordUploadSchema as callRecordSchema,
+  callTypeSchema,
+  type CallRecordUpload as CallRecord,
+  type CallType
+} from "@call-tracker/entities";
 
 export const callLogQuerySchema = z.object({
   sinceTimestampMs: z.number().int().nonnegative(),

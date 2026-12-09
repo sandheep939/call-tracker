@@ -1,4 +1,5 @@
 import { expoClient } from "@better-auth/expo/client";
+import { organizationClient } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 
 import type { AuthClientOptions } from "@/index";
@@ -29,6 +30,7 @@ export const createExpoAuthClient = ({
         scheme,
         storagePrefix,
         storage
-      })
+      }),
+      organizationClient()
     ]
   });
