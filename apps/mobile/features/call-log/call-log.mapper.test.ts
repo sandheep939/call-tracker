@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   findSimForAccount,
   nextCursor,
+  partitionUploadable,
   parseNativeEntries,
   parseNativeSimCards,
   toCallRecord,
@@ -173,5 +174,26 @@ describe("TEST-CALLLOG-006 callLogQuerySchema", () => {
     { sinceTimestampMs: 0, limit: 10, simSubscriptionId: 1.5 }
   ])("rejects %o", (query) => {
     expect(callLogQuerySchema.safeParse(query).success).toBe(false);
+  });
+});
+
+describe("TEST-SYNCMOB-017 partitionUploadable", () => {
+  it("drops records the server contract would reject and counts them", () => {
+    const valid = toCallRecord(entry(), [simA]);
+    const longNumber = {
+      ...valid,
+      deviceCallId: "43",
+      phoneNumber: "1".repeat(33)
+    };
+    const longName = {
+      ...valid,
+      deviceCallId: "44",
+      contactName: "x".repeat(201)
+    };
+
+    const result = partitionUploadable([valid, longNumber, longName]);
+
+    expect(result.uploadable).toEqual([valid]);
+    expect(result.rejectedCount).toBe(2);
   });
 });

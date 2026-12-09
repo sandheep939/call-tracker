@@ -1,10 +1,12 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
+import { expo } from "@better-auth/expo";
 import { betterAuth } from "better-auth";
+import { organization } from "better-auth/plugins";
 import type { BetterAuthOptions } from "better-auth";
 
 import { authTables } from "@call-tracker/db/auth-schema";
 
-export { toNodeHandler } from "better-auth/node";
+export { fromNodeHeaders, toNodeHandler } from "better-auth/node";
 
 export type AuthServerEnvironment = {
   BETTER_AUTH_URL: string;
@@ -19,11 +21,11 @@ export type AuthServerDependencies = {
 
 export type AuthServerOptions = BetterAuthOptions;
 
-export const createMonorepoAuth = ({
+const createMonorepoAuthOptions = ({
   database,
   environment
-}: AuthServerDependencies): ReturnType<typeof betterAuth> => {
-  const options: BetterAuthOptions = {
+}: AuthServerDependencies) =>
+  ({
     appName: "Monorepo Template",
     baseURL: environment.BETTER_AUTH_URL,
     basePath: "/api/auth",
@@ -49,11 +51,20 @@ export const createMonorepoAuth = ({
       cookieCache: {
         enabled: false
       }
-    }
-  };
+    },
+    plugins: [
+      // Client companies (tenants): organizations, members with roles, and
+      // invitations. The active organization is stored on the session.
+      organization(),
+      // Lets the Expo app sign in with its own URL scheme and cookie storage.
+      expo()
+    ]
+  }) satisfies BetterAuthOptions;
 
-  return betterAuth(options);
-};
+export const createMonorepoAuth = (dependencies: AuthServerDependencies) =>
+  betterAuth(createMonorepoAuthOptions(dependencies));
+
+export type MonorepoAuth = ReturnType<typeof createMonorepoAuth>;
 
 export const createAuthServer = (options: AuthServerOptions) =>
   betterAuth(options);

@@ -14,9 +14,11 @@ seeders, test setup, and the distinction between generated migrations and handwr
   permission data, ownership data, or authorization-related migrations. Persistence must not be the
   only authorization boundary.
 
-- Keep `src/` connection-only in this template except for the intentional production Better Auth schema under `src/auth-schema.ts`.
+- Keep `src/` connection-only except for the production schemas and queries: the Better Auth schema (`src/auth-schema.ts`), the call-tracking schema (`src/call-tracking-schema.ts`), the call-tracking queries (`src/call-tracking-repository.ts`), and the test-only PGlite helper (`src/testing.ts`).
 - Do not put driver-specific code in `src/`; concrete driver examples belong under `example/`.
-- Do not put other table/schema definitions in `src/`; `src/auth-schema.ts` is the intentional production-auth exception.
+- Do not put other table/schema definitions in `src/` unless they are production tables of this project.
+- Production tables live in the `auth` and `call_tracking` PostgreSQL schemas and share one migration history in `drizzle/auth` (`pnpm --filter @call-tracker/db db:generate:auth`), because call-tracking rows reference auth tables. Export each `pgSchema` object, or drizzle-kit will not emit `CREATE SCHEMA`.
+- Every call-tracking table carries `organization_id` (the tenant), and every unique index starts with it. Every query in `src/call-tracking-repository.ts` filters by it.
 - Example schema code lives under `example/schema/` and is used by `drizzle.config.ts`.
 - Example CRUD helpers live under `example/crud/`, one file per schema file, each exporting plain async functions that take the Drizzle db instance as their first argument. These are reference implementations for the example schema — not exported from `src/`, but deliberately exported via the separate `./example` subpath (see below) so the example app (`apps/server`) can demonstrate them end-to-end. Do not treat `./example` as the package's production API surface.
 
@@ -57,6 +59,9 @@ example/crud/
 - `.` (JS at `dist/index.js`, types at `dist/src/index.d.ts`): connection-only helpers (`createDb`, `getDatabaseUrl`).
 - `./example` (JS at `dist/example.js`, types at `dist/example/index.d.ts`): the example db connection, schema, and CRUD helpers, bundled together. This is the entry point `apps/server` imports from.
 - `./auth-schema` (JS at `dist/auth-schema.js`, types at `dist/src/auth-schema.d.ts`): production PostgreSQL tables consumed by `@call-tracker/auth`.
+- `./call-tracking-schema`: production `device` and `call_record` tables.
+- `./call-tracking`: those tables plus the production query functions used by `apps/api`.
+- `./testing`: test-only `createMigratedTestDatabase()` (PGlite with the production migration applied). Never import it from application code.
 
 ## Commands
 

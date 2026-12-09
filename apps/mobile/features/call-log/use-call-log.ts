@@ -22,11 +22,16 @@ export type CallLogStatus =
   | "ready"
   | "error";
 
+export type SimPreference = {
+  load: () => Promise<number | null>;
+  save: (subscriptionId: number | null) => Promise<void>;
+};
+
 /**
- * Preview of the last 7 days of calls. Background sync to the API is a
- * separate concern and reuses `readCallsSince` with a persisted cursor.
+ * Preview of the last 7 days of calls. The chosen SIM is also the one sync
+ * uploads, so it is read from and saved to `simPreference`.
  */
-export function useCallLog() {
+export function useCallLog(simPreference: SimPreference) {
   const [status, setStatus] = useState<CallLogStatus>(
     isCallLogSupported() ? "needs-permission" : "unsupported"
   );
@@ -61,18 +66,21 @@ export function useCallLog() {
   const grantAndLoad = useCallback(async () => {
     const permission = await requestCallLogPermissions();
     if (permission === "granted") {
-      await load(selectedSim);
+      const preferredSim = await simPreference.load();
+      setSelectedSim(preferredSim);
+      await load(preferredSim);
     } else {
       setStatus(permission === "blocked" ? "blocked" : "needs-permission");
     }
-  }, [load, selectedSim]);
+  }, [load, simPreference]);
 
   const selectSim = useCallback(
     (subscriptionId: number | null) => {
       setSelectedSim(subscriptionId);
+      void simPreference.save(subscriptionId);
       load(subscriptionId, sims);
     },
-    [load, sims]
+    [load, sims, simPreference]
   );
 
   return {

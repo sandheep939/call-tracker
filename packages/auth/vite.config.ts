@@ -23,7 +23,9 @@ export default defineConfig({
         "@better-auth/expo/client",
         "@call-tracker/db/auth-schema",
         "better-auth",
+        "better-auth/client/plugins",
         "better-auth/node",
+        "better-auth/plugins",
         "better-auth/react",
         "drizzle-orm"
       ]

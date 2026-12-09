@@ -13,6 +13,7 @@ export default function RootLayout() {
         <Stack screenOptions={{ headerTitleStyle: { fontWeight: "600" } }}>
           <Stack.Screen name="index" options={{ title: "Expo reference" }} />
           <Stack.Screen name="call-log" options={{ title: "Call log" }} />
+          <Stack.Screen name="sign-in" options={{ title: "Sign in" }} />
           <Stack.Screen name="form-demo" options={{ title: "Form Demo" }} />
           <Stack.Screen name="table-demo" options={{ title: "Table Demo" }} />
           <Stack.Screen

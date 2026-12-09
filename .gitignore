@@ -11,3 +11,6 @@ dist
 *.log
 *.db
 test-results
+
+# Local seed output (regenerate with pnpm --filter api seed:demo)
+data/generated/

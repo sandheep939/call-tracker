@@ -9,7 +9,9 @@ export const serverEnvSchema = globalEnv.pick({
   ALLOWED_ORIGINS: true,
   BETTER_AUTH_URL: true,
   BETTER_AUTH_SECRET: true,
-  AUTH_TRUSTED_ORIGINS: true
+  AUTH_TRUSTED_ORIGINS: true,
+  CALL_DATA_ENCRYPTION_KEY: true,
+  CALL_DATA_HASH_KEY: true
 });
 
 export const validateServerEnv = (

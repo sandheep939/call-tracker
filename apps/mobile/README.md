@@ -41,6 +41,16 @@ Scan the QR code with the phone (or open the `calltracker://` / `exp+call-tracke
 tunnel uses ngrok through `@expo/ngrok`; the machine needs outbound internet access, and the process
 must keep running.
 
+## Try sign-in and sync
+
+1. Start PostgreSQL and the API, and apply the production migration
+   (`pnpm --filter @call-tracker/db db:migrate:auth`).
+2. Create a demo company with an owner and an employee:
+   `pnpm --filter api seed:demo -- --owner-email owner@example.test --owner-password '…'
+--employee-email employee@example.test --employee-password '…'`
+3. Sign in on the phone as the employee, open Call log, allow access, choose the work SIM, and tap
+   Sync now.
+
 ## API URL
 
 `EXPO_PUBLIC_API_BASE_URL` must be reachable **from the phone**. `localhost` only works in an
